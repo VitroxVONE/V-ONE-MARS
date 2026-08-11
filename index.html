@@ -147,20 +147,10 @@
   }
   .chip b{color:var(--primary);font-weight:700}
 
-  /* live metrics */
-  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-  .metric{background:var(--card);border:1px solid var(--panel-line);
-    border-radius:9px;padding:9px 10px;text-align:left}
-  .metric .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--mono-dim)}
-  .metric .v{font-family:var(--display);font-weight:600;font-size:16px;
-    color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums}
-  .metric .v span{font-size:10px;color:var(--muted);font-weight:500;margin-left:2px}
-
   /* ---------- Welcome copy ---------- */
   .welcome{
     background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;
-    padding:16px 18px;margin-bottom:20px;
+    padding:14px 18px;margin:16px 0 2px;
   }
   .welcome p{font-size:14px;line-height:1.62;color:var(--muted);font-weight:450}
   .welcome b{color:var(--ink-2);font-weight:600}
@@ -181,12 +171,8 @@
   .cta svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;
     stroke-linecap:round;stroke-linejoin:round}
 
-  .foot{
-    margin-top:14px;text-align:center;font-family:var(--mono);
-    font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mono-dim);
-  }
-  .foot .hint{color:var(--amber);text-transform:none;letter-spacing:0;
-    font-family:var(--body);font-size:12px;margin-top:6px;display:none}
+  .hint{display:none;text-align:center;color:var(--amber);
+    font-family:var(--body);font-size:12px;margin-top:10px}
 
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(18,184,134,.5)}
@@ -199,8 +185,6 @@
   @media (max-width:480px){
     .panel{padding:22px 18px 18px;border-radius:18px}
     .brand h1{font-size:20px}
-    .metrics{gap:6px}
-    .metric .v{font-size:15px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important}
@@ -212,7 +196,7 @@
   <main class="panel" role="main">
 
     <div class="statusbar">
-      <span>MARS · EDGE//CLOUD</span>
+      <span>MARS · EDGE &amp; FOG</span>
       <span class="live"><span class="live-dot"></span>Online</span>
     </div>
 
@@ -226,7 +210,7 @@
       </div>
       <div>
         <h1>V-ONE MARS</h1>
-        <div class="sub">Edge Gateway Intelligence</div>
+        <div class="sub">Edge &amp; Fog Gateway</div>
       </div>
     </div>
 
@@ -257,27 +241,16 @@
         <span class="chip"><b>FANUC</b> FOCAS</span>
         <span class="chip"><b>MTConnect</b></span>
       </div>
-
-      <!-- live-ish metrics -->
-      <div class="metrics">
-        <div class="metric"><div class="k">Uplink</div><div class="v" id="m-uplink">12.4<span>kB/s</span></div></div>
-        <div class="metric"><div class="k">Latency</div><div class="v" id="m-lat">38<span>ms</span></div></div>
-        <div class="metric"><div class="k">Nodes</div><div class="v" id="m-nodes">24</div></div>
-      </div>
     </section>
-
-    <div class="welcome">
-      <p>Welcome to <b>V-ONE MARS Intelligence Support</b>. Ask me about machine data, sensor readings, protocol setup, edge logic, and operational performance — I read straight from the gateway to the V-ONE AIoT Cloud.</p>
-    </div>
 
     <button id="chat-button" class="cta" type="button">
       <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       Ask V-ONE MARS
     </button>
+    <div class="hint" id="hint">Assistant is still loading — try again in a second.</div>
 
-    <div class="foot">
-      V-ONE AIoT Cloud · Edge node linked
-      <div class="hint" id="hint">Assistant is still loading — try again in a second.</div>
+    <div class="welcome">
+      <p>Ask me about machine data, sensor readings, protocol setup, and <b>edge &amp; fog</b> logic — read straight from the gateway.</p>
     </div>
 
   </main>
@@ -286,17 +259,6 @@
   <script src="https://cloud.v-one.my/public/chat/widget.js?appId=e2110aef-516d-4806-ba85-1b58e72c74b8&title=V-ONE+MARS"></script>
 
   <script>
-    // ---- Live telemetry jitter (skipped if user prefers reduced motion) ----
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce){
-      let up = 12.4;
-      setInterval(() => {
-        up = Math.max(8, Math.min(28, up + (Math.random()-0.45)*1.6));
-        document.getElementById('m-uplink').innerHTML = up.toFixed(1) + '<span>kB/s</span>';
-        document.getElementById('m-lat').innerHTML = (30 + Math.round(Math.random()*22)) + '<span>ms</span>';
-      }, 1600);
-    }
-
     // ---- Robust widget opener ----
     function openAssistant(){
       try{
