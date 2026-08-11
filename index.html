@@ -171,8 +171,6 @@
   .cta svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;
     stroke-linecap:round;stroke-linejoin:round}
 
-  .hint{display:none;text-align:center;color:var(--amber);
-    font-family:var(--body);font-size:12px;margin-top:10px}
 
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(18,184,134,.5)}
@@ -247,7 +245,6 @@
       <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       Ask V-ONE MARS
     </button>
-    <div class="hint" id="hint">Assistant is still loading — try again in a second.</div>
 
     <div class="welcome">
       <p>Ask me about machine data, sensor readings, protocol setup, and <b>edge &amp; fog</b> logic — read straight from the gateway.</p>
@@ -277,11 +274,10 @@
     }
 
     document.getElementById('chat-button').addEventListener('click', () => {
-      const hint = document.getElementById('hint');
       let tries = 0;
       (function attempt(){
-        if (openAssistant()){ hint.style.display='none'; return; }
-        if (++tries < 5){ hint.style.display='block'; setTimeout(attempt, 500); }
+        if (openAssistant()) return;
+        if (++tries < 5) setTimeout(attempt, 500);
       })();
     });
   </script>
